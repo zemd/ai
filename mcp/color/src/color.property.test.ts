@@ -9,7 +9,7 @@ const channel = fc.integer({ min: 0, max: 255 });
 
 void describe("color properties", () => {
   void it("round-trips every sampled RGB color through hexadecimal notation", () => {
-    fc.assert(
+    return fc.assert(
       fc.property(channel, channel, channel, (r, g, b) => {
         const converted = convertColor({ notation: "rgb", r, g, b });
         const fromHex = convertColor({ notation: "hex", hex: converted.hex });
@@ -20,7 +20,7 @@ void describe("color properties", () => {
   });
 
   void it("normalizes every finite hue into one turn", () => {
-    fc.assert(
+    return fc.assert(
       fc.property(fc.double({ noNaN: true, noDefaultInfinity: true }), (hue) => {
         const normalized = normalizeHue(hue);
 
@@ -31,7 +31,7 @@ void describe("color properties", () => {
   });
 
   void it("returns finite, displayable sRGB boundaries", () => {
-    fc.assert(
+    return fc.assert(
       fc.property(
         fc.double({ min: 0, max: 1, noNaN: true }),
         fc.double({ min: -10_000, max: 10_000, noNaN: true }),
